@@ -49,8 +49,8 @@ final _formatPatterns = {
 /// For more information, visit: https://apiverve.com/marketplace/countydata?utm_source=dart&utm_medium=referral&utm_content=readme
 ///
 /// Parameters:
-/// * [state] (required) - The two letter name of the US state the county is in (e.g., MO) [minLength: 2, maxLength: 2]
-/// * [county] (required) - The name of the US county to get data about (e.g. Jackson)
+/// * [state] (required) - The US state the county is in: a two-letter code (MO) or the full name (Missouri) [minLength: 2, maxLength: 24]
+/// * [county] (required) - The name of the US county to get data about (e.g. Jackson). Accents, punctuation, spacing and St/Saint are ignored, so Prince Georges, De Kalb and Saint Louis City match
 class CountydataClient {
   final String apiKey;
   final String baseUrl;
@@ -58,7 +58,7 @@ class CountydataClient {
 
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
-    'state': ValidationRule(type: 'string', required: true, minLength: 2, maxLength: 2),
+    'state': ValidationRule(type: 'string', required: true, minLength: 2, maxLength: 24),
     'county': ValidationRule(type: 'string', required: true),
   };
 

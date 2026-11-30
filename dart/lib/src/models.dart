@@ -58,7 +58,7 @@ class PremiumInfo {
 class CountydataData {
   String? name;
   String? state;
-  CountydataDataAge? age;
+  Map<String, num>? age;
   num? male;
   num? female;
   CountydataDataHealth? health;
@@ -101,7 +101,7 @@ class CountydataData {
   factory CountydataData.fromJson(Map<String, dynamic> json) => CountydataData(
       name: json['name'],
       state: json['state'],
-      age: json['age'] != null ? CountydataDataAge.fromJson(json['age']) : null,
+      age: json['age'] == null ? null : (json['age'] as Map).map((k0, e0) => MapEntry(k0 as String, e0 as num)),
       male: json['male'],
       female: json['female'],
       health: json['health'] != null ? CountydataDataHealth.fromJson(json['health']) : null,
@@ -121,69 +121,6 @@ class CountydataData {
     );
 }
 
-class CountydataDataAge {
-  num? 0-4;
-  num? 5-9;
-  num? 10-14;
-  num? 15-19;
-  num? 20-24;
-  num? 25-29;
-  num? 30-34;
-  num? 35-39;
-  num? 40-44;
-  num? 45-49;
-  num? 50-54;
-  num? 55-59;
-  num? 60-64;
-  num? 65-69;
-  num? 70-74;
-  num? 75-79;
-  num? 80-84;
-  num? 85+;
-
-  CountydataDataAge({
-    this.0-4,
-    this.5-9,
-    this.10-14,
-    this.15-19,
-    this.20-24,
-    this.25-29,
-    this.30-34,
-    this.35-39,
-    this.40-44,
-    this.45-49,
-    this.50-54,
-    this.55-59,
-    this.60-64,
-    this.65-69,
-    this.70-74,
-    this.75-79,
-    this.80-84,
-    this.85+,
-  });
-
-  factory CountydataDataAge.fromJson(Map<String, dynamic> json) => CountydataDataAge(
-      0-4: json['0-4'],
-      5-9: json['5-9'],
-      10-14: json['10-14'],
-      15-19: json['15-19'],
-      20-24: json['20-24'],
-      25-29: json['25-29'],
-      30-34: json['30-34'],
-      35-39: json['35-39'],
-      40-44: json['40-44'],
-      45-49: json['45-49'],
-      50-54: json['50-54'],
-      55-59: json['55-59'],
-      60-64: json['60-64'],
-      65-69: json['65-69'],
-      70-74: json['70-74'],
-      75-79: json['75-79'],
-      80-84: json['80-84'],
-      85+: json['85+'],
-    );
-}
-
 class CountydataDataHealth {
   num? poorhealth;
   num? physicallyunhealthydays;
@@ -200,8 +137,8 @@ class CountydataDataHealth {
   num? withannualmammogram;
   num? vaccinated;
   num? childreninpoverty;
-  num? 80thpercentileincome;
-  num? 20thpercentileincome;
+  num? n80thpercentileincome;
+  num? n20thpercentileincome;
   num? childreninsingleparenthouseholds;
   num? violentcrimerate;
   num? averagedailypm25;
@@ -225,8 +162,8 @@ class CountydataDataHealth {
     this.withannualmammogram,
     this.vaccinated,
     this.childreninpoverty,
-    this.80thpercentileincome,
-    this.20thpercentileincome,
+    this.n80thpercentileincome,
+    this.n20thpercentileincome,
     this.childreninsingleparenthouseholds,
     this.violentcrimerate,
     this.averagedailypm25,
@@ -251,8 +188,8 @@ class CountydataDataHealth {
       withannualmammogram: json['withannualmammogram'],
       vaccinated: json['vaccinated'],
       childreninpoverty: json['childreninpoverty'],
-      80thpercentileincome: json['80thpercentileincome'],
-      20thpercentileincome: json['20thpercentileincome'],
+      n80thpercentileincome: json['80thpercentileincome'],
+      n20thpercentileincome: json['20thpercentileincome'],
       childreninsingleparenthouseholds: json['childreninsingleparenthouseholds'],
       violentcrimerate: json['violentcrimerate'],
       averagedailypm25: json['averagedailypm25'],
