@@ -30,7 +30,7 @@ class countydataWrapper {
         this.baseURL = 'https://api.apiverve.com/v1/countydata';
 
         // Validation rules for parameters (generated from schema)
-        this.validationRules = {"state":{"type":"string","required":true,"minLength":2,"maxLength":2},"county":{"type":"string","required":true}};
+        this.validationRules = {"state":{"type":"string","required":true,"minLength":2,"maxLength":24},"county":{"type":"string","required":true}};
     }
 
     /**
