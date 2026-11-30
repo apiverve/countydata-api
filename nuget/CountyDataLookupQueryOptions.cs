@@ -11,13 +11,13 @@ namespace APIVerve.API.CountyDataLookup
     public class CountyDataLookupQueryOptions
     {
         /// <summary>
-        /// The two letter name of the US state the county is in (e.g., MO)
+        /// The US state the county is in: a two-letter code (MO) or the full name (Missouri)
         /// </summary>
         [JsonProperty("state")]
         public string State { get; set; }
 
         /// <summary>
-        /// The name of the US county to get data about (e.g. Jackson)
+        /// The name of the US county to get data about (e.g. Jackson). Accents, punctuation, spacing and St/Saint are ignored, so Prince Georges, De Kalb and Saint Louis City match
         /// </summary>
         [JsonProperty("county")]
         public string County { get; set; }
