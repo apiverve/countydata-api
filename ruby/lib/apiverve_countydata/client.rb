@@ -10,7 +10,7 @@ module APIVerve
     #
     # @example Basic usage
     #   client = APIVerve::Countydata::Client.new(api_key: "your_api_key")
-    #   response = client.execute({ state: "MO", county: "Jackson" })
+    #   response = client.execute({ state: "MO", county: "Jackson", details: true })
     #   puts response
     #
     # @see https://apiverve.com/marketplace/countydata?utm_source=ruby&utm_medium=referral&utm_content=readme
@@ -19,7 +19,7 @@ module APIVerve
       DEFAULT_TIMEOUT = 30
 
       # Validation rules for parameters
-      VALIDATION_RULES = { 'state' => { type: 'string', required: true, min_length: 2, max_length: 24 }, 'county' => { type: 'string', required: true } }
+      VALIDATION_RULES = { 'state' => { type: 'string', required: true, min_length: 2, max_length: 24 }, 'county' => { type: 'string', required: true }, 'details' => { type: 'boolean', required: false } }
 
       # Format validation patterns
       FORMAT_PATTERNS = {
