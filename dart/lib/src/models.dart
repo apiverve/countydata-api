@@ -75,6 +75,10 @@ class CountydataData {
   String? countyFips;
   String? stateFips;
   String? timezone;
+  num? population;
+  num? populationYear;
+  num? medianHouseholdIncome;
+  CountydataDataDetails? details;
 
   CountydataData({
     this.name,
@@ -96,6 +100,10 @@ class CountydataData {
     this.countyFips,
     this.stateFips,
     this.timezone,
+    this.population,
+    this.populationYear,
+    this.medianHouseholdIncome,
+    this.details,
   });
 
   factory CountydataData.fromJson(Map<String, dynamic> json) => CountydataData(
@@ -118,6 +126,10 @@ class CountydataData {
       countyFips: json['countyFips'],
       stateFips: json['stateFips'],
       timezone: json['timezone'],
+      population: json['population'],
+      populationYear: json['populationYear'],
+      medianHouseholdIncome: json['medianHouseholdIncome'],
+      details: json['details'] != null ? CountydataDataDetails.fromJson(json['details']) : null,
     );
 }
 
@@ -244,17 +256,302 @@ class CountydataDataCostofliving {
     );
 }
 
+class CountydataDataDetails {
+  CountydataDataDetailsPopulationchange? populationChange;
+  num? acsYear;
+  CountydataDataDetailsIncome? income;
+  CountydataDataDetailsHousing? housing;
+  CountydataDataDetailsEmployment? employment;
+  CountydataDataDetailsRace? race;
+  num? households;
+  CountydataDataDetailsAge? age;
+  CountydataDataDetailsCommute? commute;
+  num? broadbandPct;
+  num? healthInsuredPct;
+  num? povertyRate;
+  num? otherLanguagePct;
+  num? veteranPct;
+  num? giniIndex;
+  num? medianYearBuilt;
+  num? rentBurdenPct;
+
+  CountydataDataDetails({
+    this.populationChange,
+    this.acsYear,
+    this.income,
+    this.housing,
+    this.employment,
+    this.race,
+    this.households,
+    this.age,
+    this.commute,
+    this.broadbandPct,
+    this.healthInsuredPct,
+    this.povertyRate,
+    this.otherLanguagePct,
+    this.veteranPct,
+    this.giniIndex,
+    this.medianYearBuilt,
+    this.rentBurdenPct,
+  });
+
+  factory CountydataDataDetails.fromJson(Map<String, dynamic> json) => CountydataDataDetails(
+      populationChange: json['populationChange'] != null ? CountydataDataDetailsPopulationchange.fromJson(json['populationChange']) : null,
+      acsYear: json['acsYear'],
+      income: json['income'] != null ? CountydataDataDetailsIncome.fromJson(json['income']) : null,
+      housing: json['housing'] != null ? CountydataDataDetailsHousing.fromJson(json['housing']) : null,
+      employment: json['employment'] != null ? CountydataDataDetailsEmployment.fromJson(json['employment']) : null,
+      race: json['race'] != null ? CountydataDataDetailsRace.fromJson(json['race']) : null,
+      households: json['households'],
+      age: json['age'] != null ? CountydataDataDetailsAge.fromJson(json['age']) : null,
+      commute: json['commute'] != null ? CountydataDataDetailsCommute.fromJson(json['commute']) : null,
+      broadbandPct: json['broadbandPct'],
+      healthInsuredPct: json['healthInsuredPct'],
+      povertyRate: json['povertyRate'],
+      otherLanguagePct: json['otherLanguagePct'],
+      veteranPct: json['veteranPct'],
+      giniIndex: json['giniIndex'],
+      medianYearBuilt: json['medianYearBuilt'],
+      rentBurdenPct: json['rentBurdenPct'],
+    );
+}
+
+class CountydataDataDetailsPopulationchange {
+  num? count;
+  num? percent;
+  num? births;
+  num? deaths;
+  num? netMigration;
+
+  CountydataDataDetailsPopulationchange({
+    this.count,
+    this.percent,
+    this.births,
+    this.deaths,
+    this.netMigration,
+  });
+
+  factory CountydataDataDetailsPopulationchange.fromJson(Map<String, dynamic> json) => CountydataDataDetailsPopulationchange(
+      count: json['count'],
+      percent: json['percent'],
+      births: json['births'],
+      deaths: json['deaths'],
+      netMigration: json['netMigration'],
+    );
+}
+
+class CountydataDataDetailsIncome {
+  num? medianHousehold;
+  num? perCapita;
+  bool? medianHouseholdTopCoded;
+
+  CountydataDataDetailsIncome({
+    this.medianHousehold,
+    this.perCapita,
+    this.medianHouseholdTopCoded,
+  });
+
+  factory CountydataDataDetailsIncome.fromJson(Map<String, dynamic> json) => CountydataDataDetailsIncome(
+      medianHousehold: json['medianHousehold'],
+      perCapita: json['perCapita'],
+      medianHouseholdTopCoded: json['medianHouseholdTopCoded'],
+    );
+}
+
+class CountydataDataDetailsHousing {
+  num? medianHomeValue;
+  num? medianRent;
+  num? totalUnits;
+  num? occupiedUnits;
+  num? vacantUnits;
+  num? ownerOccupied;
+  num? renterOccupied;
+  num? homeOwnershipRate;
+  bool? medianHomeValueTopCoded;
+  bool? medianRentTopCoded;
+  num? averageHouseholdSize;
+
+  CountydataDataDetailsHousing({
+    this.medianHomeValue,
+    this.medianRent,
+    this.totalUnits,
+    this.occupiedUnits,
+    this.vacantUnits,
+    this.ownerOccupied,
+    this.renterOccupied,
+    this.homeOwnershipRate,
+    this.medianHomeValueTopCoded,
+    this.medianRentTopCoded,
+    this.averageHouseholdSize,
+  });
+
+  factory CountydataDataDetailsHousing.fromJson(Map<String, dynamic> json) => CountydataDataDetailsHousing(
+      medianHomeValue: json['medianHomeValue'],
+      medianRent: json['medianRent'],
+      totalUnits: json['totalUnits'],
+      occupiedUnits: json['occupiedUnits'],
+      vacantUnits: json['vacantUnits'],
+      ownerOccupied: json['ownerOccupied'],
+      renterOccupied: json['renterOccupied'],
+      homeOwnershipRate: json['homeOwnershipRate'],
+      medianHomeValueTopCoded: json['medianHomeValueTopCoded'],
+      medianRentTopCoded: json['medianRentTopCoded'],
+      averageHouseholdSize: json['averageHouseholdSize'],
+    );
+}
+
+class CountydataDataDetailsEmployment {
+  num? laborForce;
+  num? unemployed;
+  num? unemploymentRate;
+
+  CountydataDataDetailsEmployment({
+    this.laborForce,
+    this.unemployed,
+    this.unemploymentRate,
+  });
+
+  factory CountydataDataDetailsEmployment.fromJson(Map<String, dynamic> json) => CountydataDataDetailsEmployment(
+      laborForce: json['laborForce'],
+      unemployed: json['unemployed'],
+      unemploymentRate: json['unemploymentRate'],
+    );
+}
+
+class CountydataDataDetailsRace {
+  CountydataDataDetailsRaceWhite? white;
+  CountydataDataDetailsRaceBlack? black;
+  CountydataDataDetailsRaceAsian? asian;
+  CountydataDataDetailsRaceHispanic? hispanic;
+
+  CountydataDataDetailsRace({
+    this.white,
+    this.black,
+    this.asian,
+    this.hispanic,
+  });
+
+  factory CountydataDataDetailsRace.fromJson(Map<String, dynamic> json) => CountydataDataDetailsRace(
+      white: json['white'] != null ? CountydataDataDetailsRaceWhite.fromJson(json['white']) : null,
+      black: json['black'] != null ? CountydataDataDetailsRaceBlack.fromJson(json['black']) : null,
+      asian: json['asian'] != null ? CountydataDataDetailsRaceAsian.fromJson(json['asian']) : null,
+      hispanic: json['hispanic'] != null ? CountydataDataDetailsRaceHispanic.fromJson(json['hispanic']) : null,
+    );
+}
+
+class CountydataDataDetailsRaceWhite {
+  num? count;
+  num? percent;
+
+  CountydataDataDetailsRaceWhite({
+    this.count,
+    this.percent,
+  });
+
+  factory CountydataDataDetailsRaceWhite.fromJson(Map<String, dynamic> json) => CountydataDataDetailsRaceWhite(
+      count: json['count'],
+      percent: json['percent'],
+    );
+}
+
+class CountydataDataDetailsRaceBlack {
+  num? count;
+  num? percent;
+
+  CountydataDataDetailsRaceBlack({
+    this.count,
+    this.percent,
+  });
+
+  factory CountydataDataDetailsRaceBlack.fromJson(Map<String, dynamic> json) => CountydataDataDetailsRaceBlack(
+      count: json['count'],
+      percent: json['percent'],
+    );
+}
+
+class CountydataDataDetailsRaceAsian {
+  num? count;
+  num? percent;
+
+  CountydataDataDetailsRaceAsian({
+    this.count,
+    this.percent,
+  });
+
+  factory CountydataDataDetailsRaceAsian.fromJson(Map<String, dynamic> json) => CountydataDataDetailsRaceAsian(
+      count: json['count'],
+      percent: json['percent'],
+    );
+}
+
+class CountydataDataDetailsRaceHispanic {
+  num? count;
+  num? percent;
+
+  CountydataDataDetailsRaceHispanic({
+    this.count,
+    this.percent,
+  });
+
+  factory CountydataDataDetailsRaceHispanic.fromJson(Map<String, dynamic> json) => CountydataDataDetailsRaceHispanic(
+      count: json['count'],
+      percent: json['percent'],
+    );
+}
+
+class CountydataDataDetailsAge {
+  num? under18Pct;
+  num? over65Pct;
+
+  CountydataDataDetailsAge({
+    this.under18Pct,
+    this.over65Pct,
+  });
+
+  factory CountydataDataDetailsAge.fromJson(Map<String, dynamic> json) => CountydataDataDetailsAge(
+      under18Pct: json['under18Pct'],
+      over65Pct: json['over65Pct'],
+    );
+}
+
+class CountydataDataDetailsCommute {
+  num? meanMinutes;
+  num? driveAlonePct;
+  num? publicTransitPct;
+  num? walkedPct;
+  num? workFromHomePct;
+
+  CountydataDataDetailsCommute({
+    this.meanMinutes,
+    this.driveAlonePct,
+    this.publicTransitPct,
+    this.walkedPct,
+    this.workFromHomePct,
+  });
+
+  factory CountydataDataDetailsCommute.fromJson(Map<String, dynamic> json) => CountydataDataDetailsCommute(
+      meanMinutes: json['meanMinutes'],
+      driveAlonePct: json['driveAlonePct'],
+      publicTransitPct: json['publicTransitPct'],
+      walkedPct: json['walkedPct'],
+      workFromHomePct: json['workFromHomePct'],
+    );
+}
+
 class CountydataRequest {
   String state;
   String county;
+  bool? details;
 
   CountydataRequest({
     required this.state,
     required this.county,
+    this.details,
   });
 
   Map<String, dynamic> toJson() => {
       'state': state,
       'county': county,
+      if (details != null) 'details': details,
     };
 }

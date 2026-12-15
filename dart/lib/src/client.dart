@@ -51,6 +51,7 @@ final _formatPatterns = {
 /// Parameters:
 /// * [state] (required) - The US state the county is in: a two-letter code (MO) or the full name (Missouri) [minLength: 2, maxLength: 24]
 /// * [county] (required) - The name of the US county to get data about (e.g. Jackson). Accents, punctuation, spacing and St/Saint are ignored, so Prince Georges, De Kalb and Saint Louis City match
+/// * [details] - Include population change (births, deaths, migration) and the ACS profile: income, housing, employment, race, commute, broadband, health insurance, poverty, language, veterans and housing age
 class CountydataClient {
   final String apiKey;
   final String baseUrl;
@@ -60,6 +61,7 @@ class CountydataClient {
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
     'state': ValidationRule(type: 'string', required: true, minLength: 2, maxLength: 24),
     'county': ValidationRule(type: 'string', required: true),
+    'details': ValidationRule(type: 'boolean', required: false),
   };
 
   CountydataClient(this.apiKey, {
