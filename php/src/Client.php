@@ -15,7 +15,7 @@ use APIVerve\Countydata\Exceptions\ValidationException;
  * @example Basic usage
  * ```php
  * $client = new Client('your_api_key');
- * $response = $client->execute(['state' => 'MO', 'county' => 'Jackson']);
+ * $response = $client->execute(['state' => 'MO', 'county' => 'Jackson', 'details' => true]);
  * print_r($response);
  * ```
  *
@@ -35,7 +35,8 @@ class Client
      */
     private const VALIDATION_RULES = [
         'state' => ['type' => 'string', 'required' => true, 'minLength' => 2, 'maxLength' => 24],
-        'county' => ['type' => 'string', 'required' => true]
+        'county' => ['type' => 'string', 'required' => true],
+        'details' => ['type' => 'boolean', 'required' => false]
     ];
 
     /**
