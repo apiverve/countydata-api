@@ -1,7 +1,7 @@
 County Data Lookup API
 ============
 
-County Data Lookup is a county lookup API that retrieves income, poverty rate, and life expectancy for any US county by state and county name, along with its FIPS code and time zone. Paid plans add age demographics, educational attainment, health indicators, ZIP codes, and cost of living.
+County Data Lookup is a county lookup API that retrieves the population estimate, median household income, poverty rate and life expectancy for any US county by state and county name, with its FIPS code and time zone. Paid plans add age, education, health indicators, ZIP codes and cost of living, and details=true adds population change and the full Census profile: housing, employment, race, commute, broadband and insurance.
 
 
 [![NuGet version](https://img.shields.io/nuget/v/APIVerve.API.CountyDataLookup.svg)](https://www.nuget.org/packages/APIVerve.API.CountyDataLookup)
@@ -61,7 +61,8 @@ class Program
 
         var queryOptions = new CountyDataLookupQueryOptions {
             State = "MO",
-            County = "Jackson"
+            County = "Jackson",
+            Details = true
         };
 
         // Make the API call
@@ -126,7 +127,8 @@ public class Example
 
         var queryOptions = new CountyDataLookupQueryOptions {
             State = "MO",
-            County = "Jackson"
+            County = "Jackson",
+            Details = true
         };
 
         var response = await apiClient.ExecuteAsync(queryOptions);
@@ -159,7 +161,8 @@ public class Example
 
         var queryOptions = new CountyDataLookupQueryOptions {
             State = "MO",
-            County = "Jackson"
+            County = "Jackson",
+            Details = true
         };
 
         var response = apiClient.Execute(queryOptions);
@@ -197,7 +200,8 @@ public class Example
 
         var queryOptions = new CountyDataLookupQueryOptions {
             State = "MO",
-            County = "Jackson"
+            County = "Jackson",
+            Details = true
         };
 
         try
@@ -254,7 +258,8 @@ public class Example
 
         var queryOptions = new CountyDataLookupQueryOptions {
             State = "MO",
-            County = "Jackson"
+            County = "Jackson",
+            Details = true
         };
 
         try
@@ -296,7 +301,8 @@ apiClient.AddCustomHeader("X-Request-ID", Guid.NewGuid().ToString());
 
 var queryOptions = new CountyDataLookupQueryOptions {
     State = "MO",
-    County = "Jackson"
+    County = "Jackson",
+    Details = true
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -323,7 +329,8 @@ apiClient.SetLogger(message =>
 
 var queryOptions = new CountyDataLookupQueryOptions {
     State = "MO",
-    County = "Jackson"
+    County = "Jackson",
+    Details = true
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -342,7 +349,8 @@ apiClient.SetRetryDelay(1500);        // Wait 1.5 seconds between retries (defau
 
 var queryOptions = new CountyDataLookupQueryOptions {
     State = "MO",
-    County = "Jackson"
+    County = "Jackson",
+    Details = true
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -355,7 +363,8 @@ The API client implements `IDisposable` for proper resource cleanup:
 ```csharp
 var queryOptions = new CountyDataLookupQueryOptions {
     State = "MO",
-    County = "Jackson"
+    County = "Jackson",
+    Details = true
 };
 
 using (var apiClient = new CountyDataLookupAPIClient("[YOUR_API_KEY]"))
@@ -378,144 +387,142 @@ using (var apiClient = new CountyDataLookupAPIClient("[YOUR_API_KEY]"))
     "name": "jackson county",
     "state": "MO",
     "age": {
-      "0-4": 0.0644100874666257,
-      "5-9": 0.06532756955438819,
-      "10-14": 0.06595060390235714,
-      "15-19": 0.05967616438434107,
-      "20-24": 0.059725950234064615,
-      "25-29": 0.08192474939936928,
-      "30-34": 0.07523353119652466,
-      "35-39": 0.06868029092005673,
-      "40-44": 0.05831060964906666,
-      "45-49": 0.058805623240603636,
-      "50-54": 0.05858087569042305,
-      "55-59": 0.0674783182624454,
-      "60-64": 0.06208437705811146,
-      "65-69": 0.05099777955110233,
-      "70-74": 0.03891546504962227,
-      "75-79": 0.026437708656052324,
-      "80-84": 0.01748905778145719,
-      "85+": 0.01997123800338828
+      "0-4": 0.061513,
+      "5-9": 0.065281,
+      "10-14": 0.065834,
+      "15-19": 0.062806,
+      "20-24": 0.061526,
+      "25-29": 0.076358,
+      "30-34": 0.076989,
+      "35-39": 0.070393,
+      "40-44": 0.063969,
+      "45-49": 0.056167,
+      "50-54": 0.057816,
+      "55-59": 0.058388,
+      "60-64": 0.064199,
+      "65-69": 0.051127,
+      "70-74": 0.043986,
+      "75-79": 0.026584,
+      "80-84": 0.017759,
+      "85+": 0.019305
     },
-    "male": 339932,
-    "female": 363079,
+    "male": 349551,
+    "female": 370425,
     "health": {
-      "poorhealth": 20.588989742,
-      "physicallyunhealthydays": 4.247736361,
-      "mentallyunhealthydays": 4.8111015035,
-      "lowbirthweightpercent": 9.1518749808,
-      "smokerspercent": 20.957241772,
-      "obesitypercent": 31.5,
-      "foodenvindex": 7.5,
-      "physicallyinactivepercent": 23.2,
-      "excessivedrinkingpercent": 18.940103365,
-      "alcoholimpaireddrivingdeaths": 152,
-      "teenbirthrate": 31.109351559,
-      "uninsured": 12.486314662,
-      "withannualmammogram": 45,
+      "poorhealth": 17.6,
+      "physicallyunhealthydays": 4.4241,
+      "mentallyunhealthydays": 5.9627,
+      "lowbirthweightpercent": 9.7311,
+      "smokerspercent": 15.8,
+      "obesitypercent": 38.8,
+      "foodenvindex": 7.6,
+      "physicallyinactivepercent": 21.7,
+      "excessivedrinkingpercent": 21.1384,
+      "alcoholimpaireddrivingdeaths": 182,
+      "teenbirthrate": 23.2931,
+      "uninsured": 11.0795,
+      "withannualmammogram": 48,
       "vaccinated": 51,
-      "childreninpoverty": 19.6,
-      "80thpercentileincome": 108296,
-      "20thpercentileincome": 23275,
-      "childreninsingleparenthouseholds": 33.224850811,
+      "childreninpoverty": 14.7,
+      "80thpercentileincome": 132924,
+      "20thpercentileincome": 28878,
+      "childreninsingleparenthouseholds": 30.9033,
       "violentcrimerate": 941.43198334,
-      "averagedailypm25": 9.1,
-      "severehousingproblems": 15.347550638,
-      "drivealonetowork": 83.470246386,
-      "longcommutedrivesalone": 33.7
+      "averagedailypm25": 10.1,
+      "severehousingproblems": 14.9956,
+      "drivealonetowork": 74.8102,
+      "longcommutedrivesalone": 31.8
     },
-    "longitude": -94.34749665503394,
-    "latitude": 39.016701918102484,
+    "longitude": -94.343211,
+    "latitude": 39.005364,
     "education": {
-      "lessthanhighschool": 9.4,
-      "highschool": 28.3,
-      "somecollege": 30.7,
-      "bachelors": 31.6
+      "lessthanhighschool": 8.3,
+      "highschool": 27.9,
+      "somecollege": 29.8,
+      "bachelors": 34
     },
     "zipcodes": [
-      "64137",
-      "64111",
-      "64053",
-      "64055",
-      "64064",
-      "64029",
-      "64106",
-      "64108",
-      "64034",
-      "64118",
-      "64136",
-      "64139",
-      "64125",
-      "64030",
+      "64002",
+      "64013",
       "64014",
-      "64066",
-      "64080",
-      "64123",
-      "64131",
-      "64145",
-      "64128",
-      "64121",
-      "64170",
+      "64015",
+      "64016",
+      "64029",
+      "64030",
+      "64034",
       "64050",
+      "64051",
+      "64052",
+      "64053",
+      "64054",
+      "64055",
+      "64056",
       "64057",
-      "64133",
-      "64109",
-      "64130",
-      "64134",
-      "64129",
-      "64158",
-      "64163",
+      "64058",
+      "64061",
+      "64063",
+      "64064",
+      "64065",
+      "64066",
       "64070",
+      "64075",
+      "64080",
+      "64081",
+      "64082",
+      "64086",
+      "64088",
+      "64101",
       "64102",
       "64105",
-      "64086",
-      "64101",
-      "64124",
-      "64157",
-      "64088",
-      "64061",
-      "64051",
-      "64002",
-      "64081",
-      "64013",
-      "64016",
-      "64112",
-      "64114",
+      "64106",
+      "64108",
+      "64109",
       "64110",
-      "64152",
-      "64127",
-      "64147",
-      "64120",
-      "64146",
-      "64199",
-      "64058",
-      "64054",
-      "64074",
-      "64119",
-      "64138",
-      "64149",
-      "64156",
-      "64132",
-      "64171",
-      "64148",
-      "64141",
-      "64999",
-      "64052",
-      "64015",
-      "64063",
-      "64075",
-      "64056",
-      "64082",
+      "64111",
+      "64112",
       "64113",
-      "64155",
+      "64114",
+      "64120",
+      "64121",
+      "64123",
+      "64124",
+      "64125",
       "64126",
+      "64127",
+      "64128",
+      "64129",
+      "64130",
+      "64131",
+      "64132",
+      "64133",
+      "64134",
+      "64136",
+      "64137",
+      "64138",
+      "64139",
+      "64141",
+      "64145",
+      "64146",
+      "64147",
+      "64148",
+      "64149",
+      "64170",
+      "64171",
+      "64179",
+      "64180",
+      "64184",
+      "64187",
+      "64188",
+      "64191",
+      "64196",
       "64197",
-      "64065",
-      "64198"
+      "64198",
+      "64199",
+      "64999"
     ],
-    "lifeexpectancy": 77.19,
-    "avgincome": 47054,
-    "povertyrate": 13.7,
+    "lifeexpectancy": 74.76,
+    "avgincome": 63720,
+    "povertyrate": 14.1,
     "costofliving": {
       "livingwage": 14.55,
       "foodcosts": 3246,
@@ -523,11 +530,85 @@ using (var apiClient = new CountyDataLookupAPIClient("[YOUR_API_KEY]"))
       "housingcosts": 8136,
       "taxcosts": 6263
     },
-    "landareakm2": 1565.601892,
-    "areakm2": 1596.319707,
+    "landareakm2": 1565.698758,
+    "areakm2": 1596.319773,
     "countyFips": "29095",
     "stateFips": "29",
-    "timezone": "America/Chicago"
+    "timezone": "America/Chicago",
+    "population": 732994,
+    "populationYear": 2025,
+    "medianHouseholdIncome": 68577,
+    "details": {
+      "populationChange": {
+        "count": 3871,
+        "percent": 0.53,
+        "births": 9110,
+        "deaths": 7156,
+        "netMigration": 1862
+      },
+      "acsYear": 2024,
+      "income": {
+        "medianHousehold": 68577,
+        "perCapita": 39559,
+        "medianHouseholdTopCoded": false
+      },
+      "housing": {
+        "medianHomeValue": 230500,
+        "medianRent": 1197,
+        "totalUnits": 336288,
+        "occupiedUnits": 306798,
+        "vacantUnits": 29490,
+        "ownerOccupied": 181443,
+        "renterOccupied": 125355,
+        "homeOwnershipRate": 59.1,
+        "medianHomeValueTopCoded": false,
+        "medianRentTopCoded": false,
+        "averageHouseholdSize": 2.31
+      },
+      "employment": {
+        "laborForce": 382317,
+        "unemployed": 17758,
+        "unemploymentRate": 4.6
+      },
+      "race": {
+        "white": {
+          "count": 442912,
+          "percent": 61.5
+        },
+        "black": {
+          "count": 159603,
+          "percent": 22.2
+        },
+        "asian": {
+          "count": 13214,
+          "percent": 1.8
+        },
+        "hispanic": {
+          "count": 82126,
+          "percent": 11.4
+        }
+      },
+      "households": 306798,
+      "age": {
+        "under18Pct": 23.3,
+        "over65Pct": 15.9
+      },
+      "commute": {
+        "meanMinutes": 23.4,
+        "driveAlonePct": 72.7,
+        "publicTransitPct": 1.4,
+        "walkedPct": 1.4,
+        "workFromHomePct": 15.8
+      },
+      "broadbandPct": 91,
+      "healthInsuredPct": 89.3,
+      "povertyRate": 14.1,
+      "otherLanguagePct": 10.5,
+      "veteranPct": 6.3,
+      "giniIndex": 0.4615,
+      "medianYearBuilt": 1970,
+      "rentBurdenPct": 30.3
+    }
   }
 }
 ```

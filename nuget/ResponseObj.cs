@@ -88,6 +88,18 @@ namespace APIVerve.API.CountyDataLookup
 
         [JsonProperty("timezone")]
         public string Timezone { get; set; }
+
+        [JsonProperty("population")]
+        public long? Population { get; set; }
+
+        [JsonProperty("populationYear")]
+        public long? PopulationYear { get; set; }
+
+        [JsonProperty("medianHouseholdIncome")]
+        public long? MedianHouseholdIncome { get; set; }
+
+        [JsonProperty("details")]
+        public Details Details { get; set; }
     }
 
     public partial class Costofliving
@@ -108,6 +120,189 @@ namespace APIVerve.API.CountyDataLookup
         public long? Taxcosts { get; set; }
     }
 
+    public partial class Details
+    {
+        [JsonProperty("populationChange")]
+        public PopulationChange PopulationChange { get; set; }
+
+        [JsonProperty("acsYear")]
+        public long? AcsYear { get; set; }
+
+        [JsonProperty("income")]
+        public Income Income { get; set; }
+
+        [JsonProperty("housing")]
+        public Housing Housing { get; set; }
+
+        [JsonProperty("employment")]
+        public Employment Employment { get; set; }
+
+        [JsonProperty("race")]
+        public Race Race { get; set; }
+
+        [JsonProperty("households")]
+        public long? Households { get; set; }
+
+        [JsonProperty("age")]
+        public Age Age { get; set; }
+
+        [JsonProperty("commute")]
+        public Commute Commute { get; set; }
+
+        [JsonProperty("broadbandPct")]
+        public long? BroadbandPct { get; set; }
+
+        [JsonProperty("healthInsuredPct")]
+        public double? HealthInsuredPct { get; set; }
+
+        [JsonProperty("povertyRate")]
+        public double? PovertyRate { get; set; }
+
+        [JsonProperty("otherLanguagePct")]
+        public double? OtherLanguagePct { get; set; }
+
+        [JsonProperty("veteranPct")]
+        public double? VeteranPct { get; set; }
+
+        [JsonProperty("giniIndex")]
+        public double? GiniIndex { get; set; }
+
+        [JsonProperty("medianYearBuilt")]
+        public long? MedianYearBuilt { get; set; }
+
+        [JsonProperty("rentBurdenPct")]
+        public double? RentBurdenPct { get; set; }
+    }
+
+    public partial class Age
+    {
+        [JsonProperty("under18Pct")]
+        public double? Under18Pct { get; set; }
+
+        [JsonProperty("over65Pct")]
+        public double? Over65Pct { get; set; }
+    }
+
+    public partial class Commute
+    {
+        [JsonProperty("meanMinutes")]
+        public double? MeanMinutes { get; set; }
+
+        [JsonProperty("driveAlonePct")]
+        public double? DriveAlonePct { get; set; }
+
+        [JsonProperty("publicTransitPct")]
+        public double? PublicTransitPct { get; set; }
+
+        [JsonProperty("walkedPct")]
+        public double? WalkedPct { get; set; }
+
+        [JsonProperty("workFromHomePct")]
+        public double? WorkFromHomePct { get; set; }
+    }
+
+    public partial class Employment
+    {
+        [JsonProperty("laborForce")]
+        public long? LaborForce { get; set; }
+
+        [JsonProperty("unemployed")]
+        public long? Unemployed { get; set; }
+
+        [JsonProperty("unemploymentRate")]
+        public double? UnemploymentRate { get; set; }
+    }
+
+    public partial class Housing
+    {
+        [JsonProperty("medianHomeValue")]
+        public long? MedianHomeValue { get; set; }
+
+        [JsonProperty("medianRent")]
+        public long? MedianRent { get; set; }
+
+        [JsonProperty("totalUnits")]
+        public long? TotalUnits { get; set; }
+
+        [JsonProperty("occupiedUnits")]
+        public long? OccupiedUnits { get; set; }
+
+        [JsonProperty("vacantUnits")]
+        public long? VacantUnits { get; set; }
+
+        [JsonProperty("ownerOccupied")]
+        public long? OwnerOccupied { get; set; }
+
+        [JsonProperty("renterOccupied")]
+        public long? RenterOccupied { get; set; }
+
+        [JsonProperty("homeOwnershipRate")]
+        public double? HomeOwnershipRate { get; set; }
+
+        [JsonProperty("medianHomeValueTopCoded")]
+        public bool? MedianHomeValueTopCoded { get; set; }
+
+        [JsonProperty("medianRentTopCoded")]
+        public bool? MedianRentTopCoded { get; set; }
+
+        [JsonProperty("averageHouseholdSize")]
+        public double? AverageHouseholdSize { get; set; }
+    }
+
+    public partial class Income
+    {
+        [JsonProperty("medianHousehold")]
+        public long? MedianHousehold { get; set; }
+
+        [JsonProperty("perCapita")]
+        public long? PerCapita { get; set; }
+
+        [JsonProperty("medianHouseholdTopCoded")]
+        public bool? MedianHouseholdTopCoded { get; set; }
+    }
+
+    public partial class PopulationChange
+    {
+        [JsonProperty("count")]
+        public long? Count { get; set; }
+
+        [JsonProperty("percent")]
+        public double? Percent { get; set; }
+
+        [JsonProperty("births")]
+        public long? Births { get; set; }
+
+        [JsonProperty("deaths")]
+        public long? Deaths { get; set; }
+
+        [JsonProperty("netMigration")]
+        public long? NetMigration { get; set; }
+    }
+
+    public partial class Race
+    {
+        [JsonProperty("white")]
+        public Asian White { get; set; }
+
+        [JsonProperty("black")]
+        public Asian Black { get; set; }
+
+        [JsonProperty("asian")]
+        public Asian Asian { get; set; }
+
+        [JsonProperty("hispanic")]
+        public Asian Hispanic { get; set; }
+    }
+
+    public partial class Asian
+    {
+        [JsonProperty("count")]
+        public long? Count { get; set; }
+
+        [JsonProperty("percent")]
+        public double? Percent { get; set; }
+    }
+
     public partial class Education
     {
         [JsonProperty("lessthanhighschool")]
@@ -120,7 +315,7 @@ namespace APIVerve.API.CountyDataLookup
         public double? Somecollege { get; set; }
 
         [JsonProperty("bachelors")]
-        public double? Bachelors { get; set; }
+        public long? Bachelors { get; set; }
     }
 
     public partial class Premium

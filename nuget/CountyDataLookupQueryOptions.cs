@@ -21,5 +21,11 @@ namespace APIVerve.API.CountyDataLookup
         /// </summary>
         [JsonProperty("county")]
         public string County { get; set; }
+
+        /// <summary>
+        /// Include population change (births, deaths, migration) and the ACS profile: income, housing, employment, race, commute, broadband, health insurance, poverty, language, veterans and housing age
+        /// </summary>
+        [JsonProperty("details")]
+        public bool? Details { get; set; }
     }
 }

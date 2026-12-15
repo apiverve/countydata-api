@@ -68,7 +68,8 @@ namespace APIVerve.API.CountyDataLookup
         private static readonly Dictionary<string, ValidationRule> _validationRules = new Dictionary<string, ValidationRule>
         {
             { "state", new ValidationRule { Type = "string", Required = true, MinLength = 2, MaxLength = 24 } },
-            { "county", new ValidationRule { Type = "string", Required = true } }
+            { "county", new ValidationRule { Type = "string", Required = true } },
+            { "details", new ValidationRule { Type = "boolean", Required = false } }
         };
 
         /// <summary>Format validation patterns</summary>
