@@ -25,7 +25,8 @@ class CountydataAPIClient:
     # Validation rules for parameters (generated from schema)
     VALIDATION_RULES = {
         "state": {"type": "string", "required": True, "minLength": 2, "maxLength": 24},
-        "county": {"type": "string", "required": True}
+        "county": {"type": "string", "required": True},
+        "details": {"type": "boolean", "required": False, "default": False}
     }
 
     # Format validation patterns

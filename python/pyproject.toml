@@ -1,10 +1,10 @@
 [project]
 name = "apiverve-countydatalookup"
-version = "1.2.7"
+version = "1.2.8"
 authors = [
   { name="APIVerve", email="hello@apiverve.com" },
 ]
-description = "County Data Lookup is a county lookup API that retrieves income, poverty rate, and life expectancy for any US county by state and county name, along with its FIPS code and time zone. Paid plans add age demographics, educational attainment, health indicators, ZIP codes, and cost of living."
+description = "County Data Lookup is a county lookup API that retrieves the population estimate, median household income, poverty rate and life expectancy for any US county by state and county name, with its FIPS code and time zone. Paid plans add age, education, health indicators, ZIP codes and cost of living, and details=true adds population change and the full Census profile: housing, employment, race, commute, broadband and insurance."
 keywords = ["county data api", "county lookup api", "county information api", "county facts api", "county api"]
 readme = "README.md"
 requires-python = ">=3.9"
