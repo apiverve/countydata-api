@@ -16,7 +16,8 @@ const api = new countydataAPI({
 // Example query
 var query = {
   state: "MO",
-  county: "Jackson"
+  county: "Jackson",
+  details: false
 };
 
 // Make the API request using callback
